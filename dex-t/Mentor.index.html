@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CodeVerse Pro — Mentor IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent-a:#5ef0ff; --accent-b:#8b5cf6; --muted:#9fb3c8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Inter',sans-serif;color:var(--accent-a);
+  display:grid;grid-template-columns:260px 1fr;gap:18px;
+  padding:18px;min-height:100vh;overflow:hidden;
+}
+
+/* === vídeo de fundo === */
+video.bg{
+  position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;
+  z-index:-1;filter:brightness(0.75) saturate(1.2) contrast(1.1);
+}
+
+/* === menu lateral === */
+.sidebar{
+  background:rgba(10,15,35,0.65);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(94,240,255,0.25);
+  border-radius:16px;padding:18px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.brand{display:flex;gap:10px;align-items:center;margin-bottom:14px;}
+.brand .logo{
+  width:48px;height:48px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent-b),var(--accent-a));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;color:#05101a;
+}
+.brand h1{font-size:17px;color:#fff;margin:0;}
+.brand p{font-size:12px;color:var(--muted);margin:0;}
+.nav{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.nav button{
+  padding:10px 12px;border:none;background:transparent;
+  color:var(--muted);border-radius:10px;text-align:left;cursor:pointer;font-weight:600;
+}
+.nav button:hover{background:linear-gradient(90deg,rgba(94,240,255,0.05),rgba(139,92,246,0.05));color:var(--accent-a);}
+.nav button.active{background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#050715;}
+.sidebar .footer{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;margin-top:20px;}
+
+/* === conteúdo principal === */
+main{
+  background:rgba(255,255,255,0.06);
+  border-radius:16px;padding:18px;
+  backdrop-filter:blur(8px);
+  overflow:auto;color:#eafcff;
+}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+header .chip{background:rgba(255,255,255,0.08);padding:8px 12px;border-radius:999px;color:var(--muted);}
+.controls{display:flex;gap:8px;align-items:center;}
+.controls input{padding:6px;border-radius:6px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:var(--accent-a);}
+button.primary{
+  background:linear-gradient(90deg,var(--accent-a),var(--accent-b));
+  border:0;padding:8px 12px;border-radius:8px;color:#050715;font-weight:700;cursor:pointer;
+}
+.chat-area{display:grid;grid-template-columns:1fr 360px;gap:12px;align-items:start;}
+.conv{background:rgba(255,255,255,0.08);padding:12px;border-radius:10px;display:flex;flex-direction:column;height:100%;}
+.messages{flex:1;overflow:auto;padding:8px;border-radius:8px;background:rgba(255,255,255,0.03);}
+.msg{margin-bottom:8px;padding:8px;border-radius:8px;}
+.msg.user{background:transparent;color:var(--muted);}
+.msg.ai{background:linear-gradient(90deg,rgba(139,92,246,0.08),rgba(94,240,255,0.05));color:#eafcff;}
+.input-row{display:flex;gap:8px;margin-top:8px;}
+.input-row input{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--accent-a);}
+.context{background:rgba(255,255,255,0.08);padding:12px;border-radius:10px;display:flex;flex-direction:column;height:100%;}
+.context .box{margin-bottom:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.05);color:var(--muted);}
+.note{font-size:13px;color:var(--muted);margin-top:8px;}
+@media(max-width:1000px){body{grid-template-columns:1fr;} .chat-area{grid-template-columns:1fr;} .context{order:2;}}
+</style>
+</head>
+<body>
+
+<!-- 🎬 vídeo de fundo -->
+<video class="bg" autoplay muted loop>
+  <source src="grok-video-d9ce8c4a-938f-4df2-b163-a0385ac710a8.mp4" type="video/mp4">
+</video>
+
+<!-- 🧭 menu lateral -->
+<aside class="sidebar">
+  <div>
+    <div class="brand">
+      <div class="logo">CV</div>
+      <div>
+        <h1>CodeVerse Pro</h1>
+        <p>Plataforma Inteligente</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <button onclick="window.location.href='inicial.index.html'">🏠 Início</button>
+      <button onclick="window.location.href='aprendizado.index.html'">📘 Aprendizado</button>
+      <button onclick="window.location.href='financeiro.index.html'">💹 Mercado</button>
+      <button class="active">🤖 Mentor IA</button>
+      <button onclick="window.location.href='site.index.html'">🌐 WebVerse</button>
+    </nav>
+  </div>
+  <div class="footer">
+    <div>visitante</div>
+    <div id="timeNow">--:--:--</div>
+  </div>
+</aside>
+
+<!-- 💬 área principal -->
+<main>
+  <header>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="chip">Modo: Online</div>
+      <div style="color:var(--muted);font-size:13px;">Mentor IA — suporte inteligente</div>
+    </div>
+    <div class="controls">
+      <label style="color:var(--muted);font-size:13px;">Proxy:</label>
+      <input id="apiEndpoint" type="text" placeholder="/api/openai (recomendado)">
+      <button id="setProxy" class="primary">Salvar</button>
+    </div>
+  </header>
+
+  <section class="chat-area">
+    <div class="conv">
+      <div style="font-weight:700;color:#fff;margin-bottom:8px;">Chat do Mentor</div>
+      <div class="messages" id="messages"></div>
+      <div class="input-row">
+        <input id="userInput" type="text" placeholder="Pergunte algo...">
+        <button id="sendBtn" class="primary">Enviar</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+        <button id="btnExplainCode" class="primary">Explicar Código</button>
+        <button id="btnAnalyzeMarket" class="primary">Analisar Mercado</button>
+        <button id="btnGenerate" class="primary">Gerar Exemplo</button>
+      </div>
+      <div class="note" id="statusNote">Status: offline</div>
+    </div>
+
+    <aside class="context">
+      <div class="box"><strong>Contexto atual</strong><div id="currentContext" style="font-size:13px;">Global</div></div>
+      <div class="box"><strong>Atalhos</strong><div style="font-size:13px;">"Explique este código"<br>"Analise minha posição"<br>"Gere exemplo HTML"</div></div>
+      <div class="box">
+        <strong>Chave API (teste)</strong>
+        <input id="directKey" type="text" placeholder="sk-..." style="width:100%;padding:8px;margin-top:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:var(--accent-a)">
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button id="saveKey" class="primary">Usar</button>
+          <button id="clearKey" style="background:transparent;border:1px solid rgba(255,255,255,0.05);border-radius:8px;color:var(--muted);padding:8px;">Limpar</button>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<script>
+/* Relógio */
+function pad(n){return n<10?'0'+n:n;}
+function updateTime(){const d=new Date();document.getElementById('timeNow').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+setInterval(updateTime,1000);updateTime();
+
+/* Chat básico */
+function el(id){return document.getElementById(id);}
+function pushMsg(role,text){
+  const div=document.createElement('div');
+  div.className='msg '+(role==='user'?'user':'ai');
+  div.innerHTML='<strong>'+(role==='user'?'Você':'Mentor')+':</strong> '+text;
+  el('messages').appendChild(div);
+  el('messages').scrollTop=el('messages').scrollHeight;
+}
+function simulatedReply(prompt){
+  prompt=prompt.toLowerCase();
+  if(prompt.includes('html'))return 'HTML estrutura o conteúdo de uma página.';
+  if(prompt.includes('css'))return 'CSS define o estilo e a aparência do HTML.';
+  if(prompt.includes('mercado'))return 'O mercado simulado mostra dados e gráficos educacionais.';
+  return 'Sou seu Mentor IA — posso explicar códigos, conceitos ou gerar exemplos!';
+}
+async function sendMessage(text){
+  pushMsg('user',text);
+  el('statusNote').textContent='Status: respondendo...';
+  setTimeout(()=>{
+    const reply=simulatedReply(text);
+    pushMsg('ai',reply);
+    el('statusNote').textContent='Status: online';
+  },800);
+}
+el('sendBtn').onclick=()=>{const q=el('userInput').value.trim();if(!q)return;el('userInput').value='';sendMessage(q);}
+el('btnExplainCode').onclick=()=>sendMessage('Explique este código HTML.');
+el('btnAnalyzeMarket').onclick=()=>sendMessage('Analise o mercado educacional.');
+el('btnGenerate').onclick=()=>sendMessage('Gere um exemplo HTML com 3 cards.');
+pushMsg('ai','👋 Olá, bem-vindo ao Mentor IA do CodeVerse Pro. Pergunte algo!');
+</script>
+</body>
+</html>
+
